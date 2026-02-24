@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Order Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 300px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #218838;
+    }
+
+    #output {
+        margin-top: 15px;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        min-height: 40px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Food Order Form</h2>
+
+    <input type="text" id="food1" placeholder="Enter first food item">
+    <input type="text" id="food2" placeholder="Enter second food item">
+    <input type="text" id="food3" placeholder="Enter third food item">
+
+    <button id="submitButton">Submit Order</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    document.getElementById("submitButton").addEventListener("click", submitOrder);
+    
+    function submitOrder() {
+        // Get input values
+        const item1 = document.getElementById("food1").value;
+        const item2 = document.getElementById("food2").value;
+        const item3 = document.getElementById("food3").value;
+
+        // Store in array
+        const orders = [];
+        orders.push(item1, item2, item3);
+
+        // Build output string using a loop
+        let message = "You have ordered these items: ";
+
+        for (let i = 0; i < orders.length; i++) {
+            if (orders[i] !== "") {
+                message += orders[i];
+
+                if (i < orders.length - 1) {
+                    message += ", ";
+                }
+            }
+        }
+
+        // Display output
+        document.getElementById("output").innerText = message;
+    }
+</script>
+
+</body>
+</html>
